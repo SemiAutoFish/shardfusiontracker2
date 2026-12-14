@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "shardtracker",
+  "version": "${version}",
+  "name": "Shard Fusion Profit Tracker",
+  "description": "Client-side Hypixel SkyBlock tool that prices every attribute-shard fusion against live Bazaar data and ranks the most profitable ones.",
+  "authors": ["You"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.shardtracker.ShardTrackerClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.2",
+    "minecraft": "~26.1.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
