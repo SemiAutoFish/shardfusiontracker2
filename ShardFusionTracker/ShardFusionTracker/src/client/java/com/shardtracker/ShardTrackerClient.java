@@ -1,3 +1,4 @@
+client.gui.setScreen(new ShardTrackerScreen(SERVICE));
 package com.shardtracker;
 
 import com.mojang.blaze3d.platform.InputConstants;
@@ -7,7 +8,6 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
 
 public final class ShardTrackerClient implements ClientModInitializer {
@@ -23,7 +23,7 @@ public final class ShardTrackerClient implements ClientModInitializer {
     public void onInitializeClient() {
         SERVICE.start();
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            SERVICE.tick(client.screen instanceof ShardTrackerScreen);
+            SERVICE.tick(client.gui.screen() instanceof ShardTrackerScreen);
             while (OPEN_KEY.consumeClick()) {
                 if (client.player != null) {
                     Minecraft.getInstance().setScreen(new ShardTrackerScreen(SERVICE));
