@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: ShardFusionTracker
+        working-directory: ShardFusionTracker/ShardFusionTracker
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -23,10 +23,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: '9.9.1'
-          build-root-directory: ShardFusionTracker
+          build-root-directory: ShardFusionTracker/ShardFusionTracker
       - run: gradle --no-daemon build
       - uses: actions/upload-artifact@v4
         with:
           name: shard-fusion-tracker
-          path: ShardFusionTracker/build/libs/*.jar
+          path: ShardFusionTracker/ShardFusionTracker/build/libs/*.jar
           if-no-files-found: error
